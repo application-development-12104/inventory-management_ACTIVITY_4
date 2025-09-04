@@ -1,6 +1,6 @@
 using System;
 
-class MultiDimensionalInventory
+class InventoryManagement
 {
     static void Main()
     {
