@@ -1,0 +1,58 @@
+using System;
+
+public class Activity4
+{
+    public static void Main(string[] args)
+    {
+        int menu = 1;
+        int select = 0;
+        int quantity = 0;
+        object [,] products = new object[3,3];
+        products [0,0] = "Apples";
+        products [0,1] = "Milk";
+        products [0,2] = "Bread";
+        products [1,0] = 10;
+        products [1,1] = 5;
+        products [1,2] = 20;
+        
+        
+        Console.WriteLine("Jan Philip Bugayong");
+        Console.WriteLine("Welcome to Multi-Dimensional Inventory Management!");
+        Console.WriteLine("\n1. View Inventory");
+        Console.WriteLine("2. Update Stock");
+        Console.WriteLine("3. Reset Inventory");
+        Console.WriteLine("4. Exit");
+        
+        while(menu!=4){
+            Console.Write("Enter your choice: ");
+            menu = Convert.ToInt32(Console.ReadLine());
+            
+            switch(menu){
+                case 1: 
+                    Console.WriteLine("\nCurrent Inventory:");
+                    Console.WriteLine("1. "+products[0,0]+" - "+products[1,0]+" units");
+                    Console.WriteLine("2. "+products[0,1]+" - "+products[1,1]+" units");
+                    Console.WriteLine("3. "+products[0,2]+" - "+products[1,2]+" units\n");
+                    break;
+                case 2:
+                    Console.Write("Select a product to update (1-3): ");
+                    select = Convert.ToInt32(Console.ReadLine());
+                    switch(select){
+                        case 1:
+                            Console.Write("Enter new quantity for "+products[0,0]+": ");
+                            quantity = Convert.ToInt32(Console.ReadLine());
+                            products[1,0] = quantity;
+                            break;
+                        case 2:
+                            Console.Write("Enter new quantity for "+products[0,1]+": ");
+                            break;
+                        case 3:
+                            Console.Write("Enter new quantity for "+products[0,2]+": ");
+                            break;
+                    }
+                    Console.WriteLine("Stock updated successfully!\n");
+                    break;
+            }
+        }
+    }
+}
