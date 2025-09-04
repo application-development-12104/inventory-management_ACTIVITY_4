@@ -1,0 +1,23 @@
+using System;
+
+public class StoreProductDetails
+{
+    public static void Main(string[] args)
+    {
+        Console.WriteLine("\t\t\tWelcome to Multi-Diemnsional Inventory Management!");
+        
+        Menu:
+            while(true){
+                Console.WriteLine("\nMenu: ");
+                Console.WriteLine("1. View Inventory ");
+                Console.WriteLine("2. Update Stock ");
+                Console.WriteLine("3. Reset Inventory ");
+                Console.WriteLine("4. Exit ");
+                
+                Console.WriteLine("Enter your choice(1-4): ");
+                
+            }
+        
+        string[] product
+    }
+}
