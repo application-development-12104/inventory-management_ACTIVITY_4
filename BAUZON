@@ -1,0 +1,76 @@
+using System;
+
+class MultiDimensionalInventory
+{
+    static void Main()
+    {
+        Console.WriteLine("[John Louis Bauzon]");
+        Console.WriteLine("Welcome to Multi-Dimensional Inventory Management!\n");
+        string[] products = { "Apples", "Milk", "Bread" };
+        int[] initialStock = { 10, 5, 20 };
+        int[] stock = { 10, 5, 20 };
+
+        while (true)
+        {
+            Console.WriteLine("1. View Inventory");
+            Console.WriteLine("2. Update Stock");
+            Console.WriteLine("3. Reset Inventory");
+            Console.WriteLine("4. Exit");
+            Console.Write("Enter your choice: ");
+            string choice = Console.ReadLine();
+            Console.WriteLine();
+
+            switch (choice)
+            {
+                case "1":
+                    Console.WriteLine("Current Inventory:");
+                    for (int i = 0; i < products.Length; i++)
+                    {
+                        Console.WriteLine($"{i + 1}. {products[i]} - {stock[i]} units");
+                    }
+                    Console.WriteLine();
+                    break;
+
+                case "2":
+                    Console.Write("Select a product to update (1-3): ");
+                    int productChoice;
+                    if (int.TryParse(Console.ReadLine(), out productChoice) &&
+                        productChoice >= 1 && productChoice <= products.Length)
+                    {
+                        Console.Write($"Enter new quantity for {products[productChoice - 1]}: ");
+                        int newQty;
+                        if (int.TryParse(Console.ReadLine(), out newQty))
+                        {
+                            stock[productChoice - 1] = newQty;
+                            Console.WriteLine("Stock updated successfully!\n");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid quantity.\n");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid product choice.\n");
+                    }
+                    break;
+
+                case "3":
+                    for (int i = 0; i < stock.Length; i++)
+                    {
+                        stock[i] = initialStock[i];
+                    }
+                    Console.WriteLine("Inventory has been reset to initial stock values.\n");
+                    break;
+
+                case "4":
+                    Console.WriteLine("Exiting program...");
+                    return;
+
+                default:
+                    Console.WriteLine("Invalid choice, please try again.\n");
+                    break;
+            }
+        }
+    }
+}
