@@ -1,0 +1,90 @@
+using System;
+
+namespace InventoryManagement
+{
+    class Program
+    {
+        static void Main()
+        {
+            Console.WriteLine("Kemar C. Lucero");
+            Console.WriteLine("Welcome to Multi-Dimensional Inventory Management!\n");
+
+            string[,] products = new string[2, 3]
+            {
+                { "Apples", "Milk", "Bread" },
+                { "10", "5", "20" }
+            };
+
+            string[] initialStock = { "10", "5", "20" };
+
+            bool running = true;
+
+            while (running)
+            {
+            Menu:
+                Console.WriteLine("\nMenu:");
+                Console.WriteLine("1. View Inventory");
+                Console.WriteLine("2. Update Stock");
+                Console.WriteLine("3. Reset Inventory");
+                Console.WriteLine("4. Exit");
+                Console.Write("\nEnter your choice: ");
+
+                string input = Console.ReadLine();
+
+                switch (input)
+                {
+                    case "1":
+                        Console.WriteLine("\nCurrent Inventory:");
+                        for (int i = 0; i < products.GetLength(1); i++)
+                        {
+                            Console.WriteLine($"{i + 1}. {products[0, i]} - {products[1, i]} units");
+                        }
+                        break;
+
+                    case "2":
+                        Console.Write("\nSelect a product to update (1-3): ");
+                        if (int.TryParse(Console.ReadLine(), out int productIndex) &&
+                            productIndex >= 1 && productIndex <= 3)
+                        {
+                            Console.Write($"Enter new quantity for {products[0, productIndex - 1]}: ");
+                            string newQuantity = Console.ReadLine();
+
+                            if (int.TryParse(newQuantity, out int qty) && qty >= 0)
+                            {
+                                products[1, productIndex - 1] = newQuantity;
+                                Console.WriteLine($"Stock for {products[0, productIndex - 1]} updated to {qty} units!");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid quantity. Please enter a positive number.");
+                                continue;
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid selection. Please choose between 1 and 3.");
+                            continue;
+                        }
+                        break;
+
+                    case "3":
+                        for (int i = 0; i < initialStock.Length; i++)
+                        {
+                            products[1, i] = initialStock[i];
+                        }
+                        Console.WriteLine("\nInventory successfully reset to initial stock values.");
+                        break;
+
+                    case "4":
+                        Console.WriteLine("\nThank you for using the Inventory Manager. Goodbye!");
+                        running = false;
+                        break;
+
+                    default:
+                        Console.WriteLine("Invalid menu option. Please try again.");
+                        goto Menu;
+                }
+            }
+        }
+    }
+}
